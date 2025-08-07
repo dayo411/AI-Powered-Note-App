@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Note App</title>
+    <link rel="stylesheet" href="note.css">
+    <!-- Favicon for branding -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <!-- Manifest for PWA support -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Description for SEO -->
+    <meta name="description" content="A modern AI-powered note-taking app with summarization and tagging features.">
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="AI-Powered Note App">
+    <meta property="og:description" content="A modern AI-powered note-taking app with summarization and tagging features.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="favicon.png">
+</head>
+<body>
+    <a href="#noteForm" class="skip-link">Skip to note editor</a>
+    <main class="app-container" role="main">
+        <aside class="sidebar" aria-label="Sidebar with notes and controls">
+            <div class="sidebar-header">
+                <input type="text" id="searchInput" placeholder="Search notes..." aria-label="Search notes">
+                <label class="toggle-switch" title="Toggle light/dark mode" aria-label="Toggle theme">
+                    <input type="checkbox" id="themeToggle" aria-checked="false">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <ul id="noteList" class="note-list" aria-label="List of notes"></ul>
+            <button id="newNoteBtn" class="new-note-btn" aria-label="Create new note">+ New Note</button>
+        </aside>
+        <section class="editor-section" aria-label="Note editor">
+            <form id="noteForm" autocomplete="off">
+                <label for="noteTitle" class="visually-hidden">Note Title</label>
+                <input type="text" id="noteTitle" placeholder="Note Title" required>
+                <label for="noteContent" class="visually-hidden">Note Content</label>
+                <textarea id="noteContent" placeholder="Write your note here..." required></textarea>
+                <label for="noteTags" class="visually-hidden">Tags</label>
+                <input type="text" id="noteTags" placeholder="Tags (comma separated)">
+                <div class="editor-actions">
+                    <button type="submit" id="saveBtn" class="save-btn" aria-label="Save note">Save</button>
+                    <button type="button" id="deleteBtn" class="delete-btn" aria-label="Delete note">Delete</button>
+                    <button type="button" id="summarizeBtn" class="summarize-btn" aria-label="Summarize note">Summarize</button>
+                    <button id="pinNoteBtn" class="pin-note-btn" aria-label="Pin/unpin note">📌 Pin</button>
+                    <button type="button" id="exportBtn" class="export-btn" aria-label="Export note">Export</button>
+                </div>
+            </form>
+            <div id="summaryBox" class="summary-box" aria-live="polite"></div>
+            <div id="messageBox" class="message-box" aria-live="polite"></div>
+        </section>
+    </main>
+    <script src="note.js"></script>
+</body>
+</html>
